@@ -1,0 +1,565 @@
+{
+  "api_name": "hostaway",
+  "base_url": "https://api.hostaway.com",
+  "description": "Hostaway API: vacation-rental property management \u2014 listings, reservations, channels, calendar, tasks, messages, reviews.",
+  "mcp_ready": "full",
+  "http_transport": "standard",
+  "auth": {
+    "type": "bearer_token",
+    "header": "Authorization",
+    "env_vars": [
+      "HOSTAWAY_ACCESS_TOKEN"
+    ],
+    "env_var_specs": [
+      {
+        "name": "HOSTAWAY_ACCESS_TOKEN",
+        "kind": "per_call",
+        "required": true,
+        "sensitive": true,
+        "inferred": true
+      }
+    ]
+  },
+  "required_headers": [],
+  "tools": [
+    {
+      "name": "access_tokens_create",
+      "description": "Generate an OAuth 2.0 access token using client credentials grant. Required: grant_type, client_id, client_secret, scope.",
+      "method": "POST",
+      "path": "/accessTokens",
+      "params": []
+    },
+    {
+      "name": "cancellation_policies_list_airbnb",
+      "description": "Retrieve Airbnb cancellation policies. Optional: listingMapId. Returns array.",
+      "method": "GET",
+      "path": "/cancellationPolicies/airbnb",
+      "params": []
+    },
+    {
+      "name": "cancellation_policies_list_bookingcom",
+      "description": "Retrieve Booking.com cancellation policies. Returns array.",
+      "method": "GET",
+      "path": "/cancellationPolicies/booking",
+      "params": []
+    },
+    {
+      "name": "cancellation_policies_list_marriott",
+      "description": "Retrieve Marriott cancellation policies. Returns array.",
+      "method": "GET",
+      "path": "/cancellationPolicies/marriott",
+      "params": []
+    },
+    {
+      "name": "cancellation_policies_list_vrbo",
+      "description": "Retrieve Vrbo cancellation policies. Returns array.",
+      "method": "GET",
+      "path": "/cancellationPolicies/vrbo",
+      "params": []
+    },
+    {
+      "name": "common_list_countries",
+      "description": "Retrieve list of countries (ISO 3166-2). Returns array.",
+      "method": "GET",
+      "path": "/countries",
+      "params": []
+    },
+    {
+      "name": "common_list_currencies",
+      "description": "Retrieve list of currencies. Returns array.",
+      "method": "GET",
+      "path": "/currencies",
+      "params": []
+    },
+    {
+      "name": "common_list_languages",
+      "description": "Retrieve list of languages. Returns array.",
+      "method": "GET",
+      "path": "/languages",
+      "params": []
+    },
+    {
+      "name": "common_list_timezones",
+      "description": "Retrieve list of timezones. Returns array.",
+      "method": "GET",
+      "path": "/timezones",
+      "params": []
+    },
+    {
+      "name": "conversations_get",
+      "description": "Retrieve a single conversation. Required: id.",
+      "method": "GET",
+      "path": "/conversations/{id}",
+      "params": []
+    },
+    {
+      "name": "conversations_list",
+      "description": "Retrieve conversations list. Optional: includeResources. Returns array.",
+      "method": "GET",
+      "path": "/conversations",
+      "params": []
+    },
+    {
+      "name": "conversations_list_messages",
+      "description": "Retrieve conversation messages. Required: conversationId. Returns array.",
+      "method": "GET",
+      "path": "/conversations/{conversationId}/messages",
+      "params": []
+    },
+    {
+      "name": "conversations_send_message",
+      "description": "Send a new message in a conversation. Required: conversationId. Optional: body, communicationType.",
+      "method": "POST",
+      "path": "/conversations/{conversationId}/messages",
+      "params": []
+    },
+    {
+      "name": "custom_fields_create",
+      "description": "Create a custom field. Optional: name, type, isPublic.",
+      "method": "POST",
+      "path": "/customFields",
+      "params": []
+    },
+    {
+      "name": "custom_fields_delete",
+      "description": "Delete a custom field. Required: id. Destructive.",
+      "method": "DELETE",
+      "path": "/customFields/{id}",
+      "params": []
+    },
+    {
+      "name": "custom_fields_get",
+      "description": "Retrieve a custom field by ID. Required: id.",
+      "method": "GET",
+      "path": "/customFields/{id}",
+      "params": []
+    },
+    {
+      "name": "custom_fields_list",
+      "description": "List custom fields. Returns array.",
+      "method": "GET",
+      "path": "/customFields",
+      "params": []
+    },
+    {
+      "name": "custom_fields_update",
+      "description": "Update a custom field. Required: id. Optional: name.",
+      "method": "PUT",
+      "path": "/customFields/{id}",
+      "params": []
+    },
+    {
+      "name": "expenses_create",
+      "description": "Create an expense/extra (can create category inline). Optional: listingMapId, amount, categoryId (plus 2 more).",
+      "method": "POST",
+      "path": "/expensesExtras",
+      "params": []
+    },
+    {
+      "name": "expenses_delete",
+      "description": "Delete an expense/extra. Required: id. Destructive.",
+      "method": "DELETE",
+      "path": "/expensesExtras/{id}",
+      "params": []
+    },
+    {
+      "name": "expenses_get",
+      "description": "Retrieve an expense/extra. Required: id.",
+      "method": "GET",
+      "path": "/expensesExtras/{id}",
+      "params": []
+    },
+    {
+      "name": "expenses_list",
+      "description": "List expenses/extras. Returns array.",
+      "method": "GET",
+      "path": "/expensesExtras",
+      "params": []
+    },
+    {
+      "name": "expenses_update",
+      "description": "Update an expense/extra. Required: id. Optional: amount.",
+      "method": "PUT",
+      "path": "/expensesExtras/{id}",
+      "params": []
+    },
+    {
+      "name": "financial_reporting_list",
+      "description": "Retrieve financial reporting data. Optional: startDate, endDate, listingMapIds.",
+      "method": "GET",
+      "path": "/finance/report/listingFinancials",
+      "params": []
+    },
+    {
+      "name": "guest_payments_create_auto_rule",
+      "description": "Create a guest auto-payment rule. Optional: listingMapId, amountType, amount.",
+      "method": "POST",
+      "path": "/guestPayments/autoPaymentRules",
+      "params": []
+    },
+    {
+      "name": "guest_payments_create_offline_charge",
+      "description": "Create an offline charge. Optional: reservationId, amount, paymentMethod.",
+      "method": "POST",
+      "path": "/guestPayments/offlineCharges",
+      "params": []
+    },
+    {
+      "name": "guest_payments_list_auto_rules",
+      "description": "List guest auto-payment rules. Returns array.",
+      "method": "GET",
+      "path": "/guestPayments/autoPaymentRules",
+      "params": []
+    },
+    {
+      "name": "guest_payments_list_charges",
+      "description": "List guest payment charges. Returns array.",
+      "method": "GET",
+      "path": "/guestPayments/charges",
+      "params": []
+    },
+    {
+      "name": "guest_payments_update_offline_charge",
+      "description": "Update an offline charge. Required: id. Optional: amount.",
+      "method": "PUT",
+      "path": "/guestPayments/offlineCharges/{id}",
+      "params": []
+    },
+    {
+      "name": "listings_add_images",
+      "description": "Add listing images from external URLs. Required: listingId. Optional: images.",
+      "method": "POST",
+      "path": "/listings/{listingId}/images",
+      "params": []
+    },
+    {
+      "name": "listings_create",
+      "description": "Create a new listing. Optional: name, externalListingName, internalListingName.",
+      "method": "POST",
+      "path": "/listings",
+      "params": []
+    },
+    {
+      "name": "listings_delete",
+      "description": "Delete a listing. Required: id. Destructive.",
+      "method": "DELETE",
+      "path": "/listings/{id}",
+      "params": []
+    },
+    {
+      "name": "listings_get",
+      "description": "Retrieve a single listing by ID. Required: id.",
+      "method": "GET",
+      "path": "/listings/{id}",
+      "params": []
+    },
+    {
+      "name": "listings_get_calendar",
+      "description": "Retrieve a listing calendar. Required: listingId. Optional: startDate, endDate, includeResources. Returns array.",
+      "method": "GET",
+      "path": "/listings/{listingId}/calendar",
+      "params": []
+    },
+    {
+      "name": "listings_list",
+      "description": "Retrieve a listings list. Optional: includeResources, userId, limit (plus 2 more). Returns array.",
+      "method": "GET",
+      "path": "/listings",
+      "params": []
+    },
+    {
+      "name": "listings_update",
+      "description": "Update a listing. Required: id. Optional: name.",
+      "method": "PUT",
+      "path": "/listings/{id}",
+      "params": []
+    },
+    {
+      "name": "listings_update_calendar",
+      "description": "Update calendar days (block/unblock, prices). Required: listingId. Optional: startDate, endDate, status (plus 1 more).",
+      "method": "PUT",
+      "path": "/listings/{listingId}/calendar",
+      "params": []
+    },
+    {
+      "name": "message_templates_create",
+      "description": "Create a message template. Optional: name, subject, body.",
+      "method": "POST",
+      "path": "/messageTemplates",
+      "params": []
+    },
+    {
+      "name": "message_templates_delete",
+      "description": "Delete a message template. Required: id. Destructive.",
+      "method": "DELETE",
+      "path": "/messageTemplates/{id}",
+      "params": []
+    },
+    {
+      "name": "message_templates_get",
+      "description": "Retrieve a single message template. Required: id.",
+      "method": "GET",
+      "path": "/messageTemplates/{id}",
+      "params": []
+    },
+    {
+      "name": "message_templates_list",
+      "description": "List message templates. Returns array.",
+      "method": "GET",
+      "path": "/messageTemplates",
+      "params": []
+    },
+    {
+      "name": "message_templates_update",
+      "description": "Update a message template. Required: id. Optional: body.",
+      "method": "PUT",
+      "path": "/messageTemplates/{id}",
+      "params": []
+    },
+    {
+      "name": "owner_statements_create",
+      "description": "Create an owner statement. Optional: listingMapId, startDate, endDate.",
+      "method": "POST",
+      "path": "/ownerStatements",
+      "params": []
+    },
+    {
+      "name": "owner_statements_get",
+      "description": "Retrieve an owner statement. Required: id.",
+      "method": "GET",
+      "path": "/ownerStatements/{id}",
+      "params": []
+    },
+    {
+      "name": "owner_statements_list",
+      "description": "Retrieve owner statements. Returns array.",
+      "method": "GET",
+      "path": "/ownerStatements",
+      "params": []
+    },
+    {
+      "name": "rental_agreements_create",
+      "description": "Create a rental agreement. Optional: name, content.",
+      "method": "POST",
+      "path": "/rentalAgreements",
+      "params": []
+    },
+    {
+      "name": "rental_agreements_list",
+      "description": "List rental agreements. Returns array.",
+      "method": "GET",
+      "path": "/rentalAgreements",
+      "params": []
+    },
+    {
+      "name": "reservations_calculate_price",
+      "description": "Calculate reservation price. Optional: listingMapId, arrivalDate, departureDate (plus 1 more).",
+      "method": "POST",
+      "path": "/reservations/calculate",
+      "params": []
+    },
+    {
+      "name": "reservations_create",
+      "description": "Create a reservation. Optional: listingMapId, channelId, arrivalDate (plus 3 more).",
+      "method": "POST",
+      "path": "/reservations",
+      "params": []
+    },
+    {
+      "name": "reservations_create_coupon",
+      "description": "Create a reservation coupon. Required: reservationId. Optional: amount, name.",
+      "method": "POST",
+      "path": "/reservations/{reservationId}/coupons",
+      "params": []
+    },
+    {
+      "name": "reservations_delete",
+      "description": "Delete a reservation. Required: id. Destructive.",
+      "method": "DELETE",
+      "path": "/reservations/{id}",
+      "params": []
+    },
+    {
+      "name": "reservations_get",
+      "description": "Retrieve a single reservation. Required: id.",
+      "method": "GET",
+      "path": "/reservations/{id}",
+      "params": []
+    },
+    {
+      "name": "reservations_list",
+      "description": "Retrieve a reservations list. Optional: includeResources, limit, offset (plus 2 more). Returns array.",
+      "method": "GET",
+      "path": "/reservations",
+      "params": []
+    },
+    {
+      "name": "reservations_list_coupons",
+      "description": "Retrieve reservation coupons list. Required: reservationId. Returns array.",
+      "method": "GET",
+      "path": "/reservations/{reservationId}/coupons",
+      "params": []
+    },
+    {
+      "name": "reservations_list_payment_methods",
+      "description": "Retrieve reservation payment methods. Required: reservationId. Returns array.",
+      "method": "GET",
+      "path": "/reservations/{reservationId}/paymentMethods",
+      "params": []
+    },
+    {
+      "name": "reservations_update",
+      "description": "Update a reservation (including price components). Required: id. Optional: status.",
+      "method": "PUT",
+      "path": "/reservations/{id}",
+      "params": []
+    },
+    {
+      "name": "seasonal_rules_get",
+      "description": "Retrieve a seasonal rule. Required: id.",
+      "method": "GET",
+      "path": "/seasonalRules/{id}",
+      "params": []
+    },
+    {
+      "name": "seasonal_rules_list",
+      "description": "Retrieve seasonal rules. Returns array.",
+      "method": "GET",
+      "path": "/seasonalRules",
+      "params": []
+    },
+    {
+      "name": "seasonal_rules_list_intervals",
+      "description": "Retrieve seasonal rule intervals. Required: seasonalRuleId. Optional: channelId. Returns array.",
+      "method": "GET",
+      "path": "/seasonalRules/{seasonalRuleId}/intervals",
+      "params": []
+    },
+    {
+      "name": "tasks_create",
+      "description": "Create a task. Optional: title, description, listingMapId (plus 1 more).",
+      "method": "POST",
+      "path": "/tasks",
+      "params": []
+    },
+    {
+      "name": "tasks_delete",
+      "description": "Delete a task. Required: id. Destructive.",
+      "method": "DELETE",
+      "path": "/tasks/{id}",
+      "params": []
+    },
+    {
+      "name": "tasks_get",
+      "description": "Retrieve a single task. Required: id.",
+      "method": "GET",
+      "path": "/tasks/{id}",
+      "params": []
+    },
+    {
+      "name": "tasks_list",
+      "description": "List tasks. Returns array.",
+      "method": "GET",
+      "path": "/tasks",
+      "params": []
+    },
+    {
+      "name": "tasks_update",
+      "description": "Update a task. Required: id. Optional: status.",
+      "method": "PUT",
+      "path": "/tasks/{id}",
+      "params": []
+    },
+    {
+      "name": "taxes_create",
+      "description": "Create a tax setting. Optional: name, amount, type.",
+      "method": "POST",
+      "path": "/taxes",
+      "params": []
+    },
+    {
+      "name": "taxes_get",
+      "description": "Retrieve a tax setting. Required: id.",
+      "method": "GET",
+      "path": "/taxes/{id}",
+      "params": []
+    },
+    {
+      "name": "taxes_list",
+      "description": "List tax settings. Returns array.",
+      "method": "GET",
+      "path": "/taxes",
+      "params": []
+    },
+    {
+      "name": "users_get",
+      "description": "Get user by ID. Required: id. Optional: includeResources.",
+      "method": "GET",
+      "path": "/users/{id}",
+      "params": []
+    },
+    {
+      "name": "users_list",
+      "description": "List users. Optional: includeResources. Returns array.",
+      "method": "GET",
+      "path": "/users",
+      "params": []
+    },
+    {
+      "name": "webhooks_create",
+      "description": "Create a unified webhook. Optional: url, login, password (plus 2 more).",
+      "method": "POST",
+      "path": "/webhooks/unified",
+      "params": []
+    },
+    {
+      "name": "webhooks_delete",
+      "description": "Delete a unified webhook. Required: id. Destructive.",
+      "method": "DELETE",
+      "path": "/webhooks/unified/{id}",
+      "params": []
+    },
+    {
+      "name": "webhooks_get",
+      "description": "Retrieve a unified webhook. Required: id.",
+      "method": "GET",
+      "path": "/webhooks/unified/{id}",
+      "params": []
+    },
+    {
+      "name": "webhooks_list",
+      "description": "Retrieve list of unified webhooks. Returns array.",
+      "method": "GET",
+      "path": "/webhooks/unified",
+      "params": []
+    },
+    {
+      "name": "webhooks_update",
+      "description": "Update a unified webhook. Required: id. Optional: url, isEnabled.",
+      "method": "PUT",
+      "path": "/webhooks/unified/{id}",
+      "params": []
+    },
+    {
+      "name": "search",
+      "description": "Full-text search across all synced data. Faster than paginating list endpoints. Requires sync first.",
+      "method": "",
+      "path": "",
+      "params": []
+    },
+    {
+      "name": "sql",
+      "description": "Run read-only SQL against local database. Use for ad-hoc analysis, aggregations, and joins across synced resources. Requires sync first.",
+      "method": "",
+      "path": "",
+      "params": []
+    },
+    {
+      "name": "context",
+      "description": "Get API domain context: resource taxonomy, auth requirements, query tips, and unique capabilities. Call this first.",
+      "method": "",
+      "path": "",
+      "params": []
+    }
+  ]
+}

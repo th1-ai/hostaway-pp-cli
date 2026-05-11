@@ -1,0 +1,51 @@
+version: 2
+project_name: hostaway-pp-cli
+changelog:
+  disable: true
+builds:
+  - id: hostaway-pp-cli
+    main: ./cmd/hostaway-pp-cli
+    binary: hostaway-pp-cli
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w -X hostaway-pp-cli/internal/cli.version={{ .Version }}
+    targets:
+      - darwin_amd64
+      - darwin_arm64
+      - linux_amd64
+      - linux_arm64
+      - windows_amd64
+      - windows_arm64
+  - id: hostaway-pp-mcp
+    main: ./cmd/hostaway-pp-mcp
+    binary: hostaway-pp-mcp
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w
+    targets:
+      - darwin_amd64
+      - darwin_arm64
+      - linux_amd64
+      - linux_arm64
+      - windows_amd64
+      - windows_arm64
+archives:
+  - formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+checksum:
+  name_template: checksums.txt
+brews:
+  - name: hostaway-pp-cli
+    repository:
+      owner: piersthackray
+      name: homebrew-tap
+    homepage: "https://github.com/piersthackray/hostaway-pp-cli"
+    description: "Every batch operation Hostaway's web UI never built — portfolio pipeline, channel-parity drift, owner statements,..."
+    install: |
+      bin.install "hostaway-pp-cli"
+      bin.install "hostaway-pp-mcp"

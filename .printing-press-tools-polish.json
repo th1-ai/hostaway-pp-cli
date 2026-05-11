@@ -1,0 +1,276 @@
+{
+  "timestamp": "2026-05-11T11:12:48.7453Z",
+  "cli_dir": "/Users/piers/printing-press/.runstate/claude-cloudbeds-17ed6b99/runs/20260511-123600/working/hostaway-pp-cli",
+  "findings": [
+    {
+      "kind": "thin-mcp-description",
+      "command": "cancellation_policies_list_bookingcom",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "Retrieve Booking.com cancellation policies. Returns array."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "cancellation_policies_list_marriott",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "Retrieve Marriott cancellation policies. Returns array."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "cancellation_policies_list_vrbo",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "Retrieve Vrbo cancellation policies. Returns array."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "common_list_currencies",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "Retrieve list of currencies. Returns array."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "common_list_languages",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "Retrieve list of languages. Returns array."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "common_list_timezones",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "Retrieve list of timezones. Returns array."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "conversations_get",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "Retrieve a single conversation. Required: id."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "custom_fields_delete",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "Delete a custom field. Required: id. Destructive."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "custom_fields_list",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "List custom fields. Returns array."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "expenses_delete",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "Delete an expense/extra. Required: id. Destructive."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "expenses_get",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "Retrieve an expense/extra. Required: id."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "expenses_list",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "List expenses/extras. Returns array."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "expenses_update",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "Update an expense/extra. Required: id. Optional: amount."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "guest_payments_list_auto_rules",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "List guest auto-payment rules. Returns array."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "guest_payments_list_charges",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "List guest payment charges. Returns array."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "listings_delete",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "Delete a listing. Required: id. Destructive."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "listings_update",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "Update a listing. Required: id. Optional: name."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "message_templates_delete",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "Delete a message template. Required: id. Destructive."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "message_templates_get",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "Retrieve a single message template. Required: id."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "message_templates_list",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "List message templates. Returns array."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "owner_statements_get",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "Retrieve an owner statement. Required: id."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "owner_statements_list",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "Retrieve owner statements. Returns array."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "rental_agreements_create",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "Create a rental agreement. Optional: name, content."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "rental_agreements_list",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "List rental agreements. Returns array."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "reservations_delete",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "Delete a reservation. Required: id. Destructive."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "reservations_get",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "Retrieve a single reservation. Required: id."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "seasonal_rules_get",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "Retrieve a seasonal rule. Required: id."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "seasonal_rules_list",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "Retrieve seasonal rules. Returns array."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "tasks_delete",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "Delete a task. Required: id. Destructive."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "tasks_get",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "Retrieve a single task. Required: id."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "tasks_list",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "List tasks. Returns array."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "tasks_update",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "Update a task. Required: id. Optional: status."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "taxes_get",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "Retrieve a tax setting. Required: id."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "taxes_list",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "List tax settings. Returns array."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "users_list",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "List users. Optional: includeResources. Returns array."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "webhooks_delete",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "Delete a unified webhook. Required: id. Destructive."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "webhooks_get",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "Retrieve a unified webhook. Required: id."
+    },
+    {
+      "kind": "thin-mcp-description",
+      "command": "webhooks_list",
+      "file": "tools-manifest.json",
+      "line": 0,
+      "evidence": "Retrieve list of unified webhooks. Returns array."
+    }
+  ],
+  "scorecard_before": {
+    "mcp_description_quality": 3,
+    "captured": "2026-05-11T11:12:48.745307Z"
+  }
+}

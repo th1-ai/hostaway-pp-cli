@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-05-11T11:19:00.129584Z",
+  "printing_press_version": "4.2.2",
+  "api_name": "hostaway",
+  "display_name": "Hostaway",
+  "cli_name": "hostaway-pp-cli",
+  "owner": "piersthackray",
+  "printer": "PiersThackray",
+  "printer_name": "DigiGrowthAgency",
+  "run_id": "20260511-123600",
+  "mcp_binary": "hostaway-pp-mcp",
+  "mcp_tool_count": 74,
+  "mcp_ready": "full",
+  "api_version": "1.0.0",
+  "auth_type": "bearer_token",
+  "auth_env_vars": [
+    "HOSTAWAY_ACCESS_TOKEN"
+  ],
+  "novel_features": [
+    {
+      "name": "Portfolio reservation pipeline",
+      "command": "pipeline",
+      "description": "See every upcoming reservation across all your listings on one screen, with channel, balance, and cleaner status, instead of clicking listing by listing in the Hostaway UI."
+    },
+    {
+      "name": "Cross-channel parity drift",
+      "command": "drift",
+      "description": "Surface every (listing, date) where prices have drifted between Airbnb, Booking.com, VRBO, and Expedia, ranked by missed revenue."
+    },
+    {
+      "name": "Unified inbox triage",
+      "command": "inbox-triage",
+      "description": "List conversations with unanswered guest messages older than N hours, ranked by how soon the guest arrives."
+    },
+    {
+      "name": "Owner reconciliation statement",
+      "command": "owner-statement",
+      "description": "Render a clean reconciliation for one owner over a date range with reservations, channel fees, extras, expenses, and a configurable manager fee."
+    },
+    {
+      "name": "Portfolio gap finder",
+      "command": "gap",
+      "description": "Find vacant date ranges of at least N nights across all listings in the next 90 days, ranked by lost-revenue estimate."
+    },
+    {
+      "name": "Bulk calendar editor",
+      "command": "bulk-calendar",
+      "description": "Apply block, price, or minimum-stay changes across many listings in one command, with a dry-run diff preview before writing."
+    },
+    {
+      "name": "Cleaner handoff schedule",
+      "command": "cleaner-handoff",
+      "description": "For each reservation in the next 7 days, emit checkout date, next arrival date, turnover hours, assigned task id, and task status."
+    },
+    {
+      "name": "Channel-mix report",
+      "command": "channel-mix",
+      "description": "Report reservation count, revenue, ADR, and cancellation rate per OTA channel over a date range."
+    },
+    {
+      "name": "Bulk message templating",
+      "command": "message-template",
+      "description": "Send a templated message to every conversation matching a filter, with a dry-run preview before any message hits the wire."
+    },
+    {
+      "name": "Bulk expense import",
+      "command": "expense-import",
+      "description": "Import a CSV of expenses (listingId, date, amount, category, note) and POST each via /v1/expenses with an idempotency guard."
+    },
+    {
+      "name": "Review pulse",
+      "command": "review-pulse",
+      "description": "Aggregate review scores per listing over a window with min, max, average, and count below threshold."
+    }
+  ]
+}

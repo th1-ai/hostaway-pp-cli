@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "hostaway-pp-mcp",
+  "display_name": "Hostaway",
+  "version": "4.2.2",
+  "description": "Hostaway API surface as MCP tools.",
+  "author": {
+    "name": "CLI Printing Press"
+  },
+  "license": "Apache-2.0",
+  "server": {
+    "type": "binary",
+    "entry_point": "bin/hostaway-pp-mcp",
+    "mcp_config": {
+      "command": "${__dirname}/bin/hostaway-pp-mcp",
+      "args": [],
+      "env": {
+        "HOSTAWAY_ACCESS_TOKEN": "${user_config.hostaway_access_token}"
+      }
+    }
+  },
+  "user_config": {
+    "hostaway_access_token": {
+      "type": "string",
+      "title": "HOSTAWAY_ACCESS_TOKEN",
+      "description": "Sets HOSTAWAY_ACCESS_TOKEN for the Hostaway MCP server.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "compatibility": {
+    "claude_desktop": ">=1.0.0",
+    "platforms": [
+      "darwin",
+      "linux",
+      "win32"
+    ]
+  }
+}
